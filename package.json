@@ -1,0 +1,237 @@
+{
+  "name": "md2wp",
+  "displayName": "md2WP: WordPress Preview & Bundle Export",
+  "description": "Write WordPress articles in Markdown with live HP-styled Webview preview, preflight validation, and ZIP bundle export.",
+  "version": "0.1.0",
+  "publisher": "md2wp",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Formatters"
+  ],
+  "keywords": [
+    "markdown",
+    "wordpress",
+    "preview",
+    "zip",
+    "blog",
+    "export"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onCommand:md2wp.openPreview",
+    "onCommand:md2wp.exportZip",
+    "onCommand:md2wp.runPreflight",
+    "onCommand:md2wp.initTheme",
+    "onCommand:md2wp.createSampleArticle"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "md2wp.openPreview",
+        "title": "Open HP Preview",
+        "category": "md2WP",
+        "icon": {
+          "light": "media/icons/preview-light.svg",
+          "dark": "media/icons/preview-dark.svg"
+        }
+      },
+      {
+        "command": "md2wp.exportZip",
+        "title": "Export Post Bundle ZIP",
+        "category": "md2WP",
+        "icon": "$(package)"
+      },
+      {
+        "command": "md2wp.runPreflight",
+        "title": "Run Preflight Check",
+        "category": "md2WP",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "md2wp.initTheme",
+        "title": "Initialize Workspace Theme (.md2wp)",
+        "category": "md2WP",
+        "icon": "$(paintcan)"
+      },
+      {
+        "command": "md2wp.createSampleArticle",
+        "title": "Create Sample Article",
+        "category": "md2WP",
+        "icon": "$(new-file)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "md2wp.openPreview",
+          "when": "editorLangId == markdown",
+          "group": "navigation@1"
+        },
+        {
+          "command": "md2wp.exportZip",
+          "when": "editorLangId == markdown",
+          "group": "navigation@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "md2wp.openPreview",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "md2wp.exportZip",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "md2wp.runPreflight",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "md2wp.initTheme"
+        },
+        {
+          "command": "md2wp.createSampleArticle"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "md2wp.openPreview",
+        "key": "ctrl+shift+w",
+        "mac": "cmd+shift+w",
+        "when": "editorTextFocus && editorLangId == markdown"
+      }
+    ],
+    "configuration": {
+      "title": "md2WP",
+      "properties": {
+        "md2wp.theme.preset": {
+          "type": "string",
+          "enum": [
+            "pictlab",
+            "default"
+          ],
+          "default": "pictlab",
+          "description": "Built-in theme preset used when neither `md2wp.theme.cssPaths`/`templatePath` nor `.md2wp/` overrides are configured. Automatically falls back to `default` when a preset is not bundled."
+        },
+        "md2wp.theme.cssPaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Custom CSS file paths (relative to workspace root or absolute) applied to the HP preview. If empty, `.md2wp/style.css` is used when present, falling back to the built-in default theme."
+        },
+        "md2wp.theme.templatePath": {
+          "type": "string",
+          "default": "",
+          "description": "Custom HTML template file path (relative to workspace root or absolute) wrapping the rendered article. If empty, `.md2wp/template.html` is used when present, falling back to the built-in default template."
+        },
+        "md2wp.theme.highlightTheme": {
+          "type": "string",
+          "enum": [
+            "theme",
+            "github",
+            "github-dark",
+            "atom-one-dark",
+            "vs"
+          ],
+          "default": "theme",
+          "description": "Syntax highlighting theme for fenced code blocks in the preview. `theme` preserves the WordPress theme's own `<pre>` background and border."
+        },
+        "md2wp.preview.breaks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Treat single line breaks inside paragraphs as `<br>` (matches WordPress / Qiita / Zenn behavior without requiring trailing backslashes)."
+        },
+        "md2wp.preview.scrollSync": {
+          "type": "boolean",
+          "default": true,
+          "description": "Synchronize preview scroll position with the active Markdown editor."
+        },
+        "md2wp.preview.defaultViewport": {
+          "type": "string",
+          "enum": [
+            "desktop",
+            "tablet",
+            "mobile"
+          ],
+          "default": "desktop",
+          "description": "Initial viewport mode when opening the HP preview."
+        },
+        "md2wp.export.outputDir": {
+          "type": "string",
+          "default": "",
+          "description": "Default directory for exported ZIP bundles (relative to workspace root or absolute). Leave empty to prompt with a Save dialog."
+        },
+        "md2wp.export.filenamePattern": {
+          "type": "string",
+          "default": "{slug}.zip",
+          "description": "Filename pattern when saving automatically to `md2wp.export.outputDir`. Supports `{slug}`, `{basename}`, `{date}`."
+        },
+        "md2wp.export.requiredFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "title"
+          ],
+          "description": "Frontmatter fields treated as errors when missing during preflight checks."
+        },
+        "md2wp.export.recommendedFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "slug",
+            "categories",
+            "tags",
+            "eyecatch"
+          ],
+          "description": "Frontmatter fields treated as warnings when missing during preflight checks."
+        },
+        "md2wp.export.defaultStatus": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "draft"
+          ],
+          "default": "pending",
+          "description": "Default WordPress post status written into `meta.json` when omitted in Frontmatter."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js --production",
+    "build:dev": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test dist-test/test",
+    "build:test": "tsc -p tsconfig.test.json",
+    "check": "npm run typecheck && npm run build:test && npm test && npm run build",
+    "package": "npm run build && vsce package --no-dependencies --allow-missing-repository",
+    "package:pictlab": "npm run build && node scripts/package-pictlab.js"
+  },
+  "dependencies": {
+    "highlight.js": "^11.10.0",
+    "js-yaml": "^4.1.0",
+    "jszip": "^3.10.1",
+    "markdown-it": "^14.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}

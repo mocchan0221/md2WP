@@ -1,0 +1,295 @@
+/* ==========================================================================
+   md2WP Default WordPress Article Theme
+   本番 WordPress テーマの style.css に差し替えるか、
+   `.md2wp/style.css` を配置して自由にカスタマイズできます。
+   ========================================================================== */
+
+.post-article {
+  background: #ffffff;
+  color: #24292f;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 44px 48px 56px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.07);
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+  box-sizing: border-box;
+  word-wrap: break-word;
+}
+
+.post-article *,
+.post-article *::before,
+.post-article *::after {
+  box-sizing: border-box;
+}
+
+/* Header & Meta */
+.entry-header {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.entry-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.entry-category {
+  display: inline-block;
+  padding: 3px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #2563eb;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+}
+
+.entry-title {
+  margin: 0 0 14px;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #0f172a;
+}
+
+.entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.entry-slug {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  background: #f1f5f9;
+  color: #475569;
+  padding: 1px 7px;
+  border-radius: 4px;
+}
+
+.entry-excerpt {
+  margin: 14px 0 0;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #475569;
+  background: #f8fafc;
+  border-left: 3px solid #94a3b8;
+  border-radius: 0 6px 6px 0;
+}
+
+/* Eyecatch */
+.entry-eyecatch-wrap {
+  margin: 0 0 32px;
+}
+
+.entry-eyecatch {
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.entry-eyecatch img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Body Typography */
+.entry-content > *:first-child {
+  margin-top: 0;
+}
+
+.entry-content p {
+  margin: 0 0 1.4em;
+}
+
+.entry-content h2 {
+  margin: 2.2em 0 0.9em;
+  padding: 0.45em 0.8em;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #0f172a;
+  background: #f1f5f9;
+  border-left: 5px solid #2563eb;
+  border-radius: 0 6px 6px 0;
+}
+
+.entry-content h3 {
+  margin: 1.9em 0 0.8em;
+  padding-bottom: 0.3em;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #1e293b;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.entry-content h4 {
+  margin: 1.6em 0 0.6em;
+  font-size: 17px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.entry-content a {
+  color: #2563eb;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.entry-content a:hover {
+  color: #1d4ed8;
+}
+
+.entry-content strong {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Lists & Task Lists */
+.entry-content ul,
+.entry-content ol {
+  margin: 0 0 1.4em;
+  padding-left: 1.7em;
+}
+
+.entry-content li {
+  margin-bottom: 0.45em;
+}
+
+.entry-content li.task-list-item {
+  list-style: none;
+  margin-left: -1.4em;
+}
+
+.entry-content input.task-list-item-checkbox {
+  margin-right: 0.45em;
+  vertical-align: middle;
+  accent-color: #2563eb;
+}
+
+/* Blockquote */
+.entry-content blockquote {
+  margin: 1.5em 0;
+  padding: 14px 20px;
+  background: #f8fafc;
+  border-left: 4px solid #64748b;
+  color: #475569;
+  border-radius: 0 6px 6px 0;
+}
+
+.entry-content blockquote > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Inline Code & Fenced Code */
+.entry-content :not(pre) > code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: #f1f5f9;
+  color: #be123c;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+
+.entry-content pre {
+  margin: 1.5em 0;
+}
+
+/* Images */
+.entry-content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.4em auto;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+/* GFM Tables */
+.entry-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.6em 0;
+  font-size: 14.5px;
+  display: block;
+  overflow-x: auto;
+}
+
+.entry-content th,
+.entry-content td {
+  border: 1px solid #cbd5e1;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.entry-content thead th {
+  background: #f1f5f9;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.entry-content tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.entry-content hr {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 2em 0;
+}
+
+/* Footer Tags */
+.entry-footer {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.entry-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.entry-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 12.5px;
+  color: #334155;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+}
+
+/* Mobile Viewport Preview Adjustment */
+.md2wp-canvas[data-viewport="mobile"] .post-article {
+  padding: 24px 18px 36px;
+  border-radius: 0;
+  font-size: 15px;
+}
+
+.md2wp-canvas[data-viewport="mobile"] .entry-title {
+  font-size: 22px;
+}
+
+.md2wp-canvas[data-viewport="mobile"] .entry-content h2 {
+  font-size: 19px;
+}
+
+.md2wp-canvas[data-viewport="tablet"] .post-article {
+  padding: 32px 28px 44px;
+  border-radius: 0;
+}

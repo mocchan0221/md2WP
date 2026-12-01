@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-test/
+*.vsix
+.DS_Store
+Thumbs.db
+
+# Site-specific theme snapshots & private drafts (not published to GitHub)
+media/themes/pictlab/
+drafts/
+md2WP.pdf
+sample/*.zip

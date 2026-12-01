@@ -1,0 +1,35 @@
+<article class="post-article">
+  <header class="entry-header">
+    {{#categories}}
+    <div class="entry-categories">{{categories}}</div>
+    {{/categories}}
+
+    <h1 class="entry-title">{{title}}</h1>
+
+    <div class="entry-meta">
+      {{#date}}<time class="entry-date">{{date}}</time>{{/date}}
+      {{#author}}<span class="entry-author">by {{author}}</span>{{/author}}
+      {{#slug}}<span class="entry-slug">/{{slug}}/</span>{{/slug}}
+    </div>
+
+    {{#excerpt}}
+    <p class="entry-excerpt">{{excerpt}}</p>
+    {{/excerpt}}
+  </header>
+
+  {{#eyecatch}}
+  <div class="entry-eyecatch-wrap">
+    {{eyecatch}}
+  </div>
+  {{/eyecatch}}
+
+  <div class="entry-content">
+    {{content}}
+  </div>
+
+  {{#tags}}
+  <footer class="entry-footer">
+    <div class="entry-tags">{{tags}}</div>
+  </footer>
+  {{/tags}}
+</article>
